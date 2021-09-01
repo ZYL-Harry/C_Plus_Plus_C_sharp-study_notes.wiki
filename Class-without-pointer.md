@@ -49,10 +49,37 @@ private:
     friend complex& __doapl(complex*, const complex&);    //在声明函数时，在不确定参数名称的情况下，只需写出参数类型即可
 };
 ```
-使用complex的语句例子
+使用complex的例子
 ````
 {
     complex c1(2,1);
     complex c2;
 }
 ````
+### class template(模板)简介
+```
+template<typename T>
+class complex
+{
+public:	
+    complex(T r = 0; T i = 0)
+    :re(r),im(i) 	//Initialization list
+    {}
+    complex& operator += (const complex&);
+	
+    T real() const {return re;}
+    T imag() const {return im;}
+private:
+    T re, im;
+
+    friend complex& __doapl(complex*, const complex&);
+};
+```
+使用class template的例子
+```
+//使用模板时，此时才去定使用哪种类型，明确指出typename
+{
+    complex<double> c1(2.5,1.5);	
+    complex<int> c2(2,6);
+}
+```
