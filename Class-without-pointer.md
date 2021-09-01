@@ -30,3 +30,22 @@ function...		//非成员函数的定义
 	
 #endif
 ```
+### class的声明(declaration)
+```
+class complex				/*class without pointer members(不带指针的类)*/
+{
+public:	
+	complex(double r = 0; double i = 0)
+	:re(r),im(i) 	//Initialization list
+	{}
+	complex& operator += (const complex&);	//在声明函数时，在不确定参数名称的情况下，只需写出参数类型即可
+	
+	/*有些函数在此直接定义，有些函数在class body外定义*/
+	double real() const {return re;}
+	double imag() const {return im;}
+private:
+	double re, im;
+
+	friend complex& __doapl(complex*, const complex&);	//在声明函数时，在不确定参数名称的情况下，只需写出参数类型即可
+};
+```
