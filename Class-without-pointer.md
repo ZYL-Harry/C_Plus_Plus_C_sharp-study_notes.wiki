@@ -1,12 +1,12 @@
 ## Complex
-### Header(头文件)中的防御式声明：
+### Header(头文件)中的防御式声明
 ```
 #ifndef __COMPLEX__
 #define __COMPLEX__
 ...
 #endif
 ```
-### Header(头文件)的布局：
+### Header(头文件)的布局
 ```
 #ifndef __COMPLEX__
 #define __COMPLEX__
