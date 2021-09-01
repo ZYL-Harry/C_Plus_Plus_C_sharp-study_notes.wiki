@@ -1,6 +1,6 @@
 ## Complex
 ### Header(头文件)中的防御式声明
-```
+```ruby
 #ifndef __COMPLEX__
 #define __COMPLEX__
 ...
