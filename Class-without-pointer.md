@@ -139,3 +139,31 @@ private:	//包含需要存储的数据，只在内部使用
     cout << c1.imag();	//不能  cout << c1.im;
 }
 ```
+### constructor(ctor,构造函数)
+```cpp
+class complex
+{
+public:
+    complex(double r = 0; double i = 0)	        //在构造函数的参数中先赋予default argument(默认实参)
+    :re(r),im(i) 	//Initialization list	//数值设定阶段：1、初始化(Initialization list)	2、赋值-->写成{re = r; im = i;}
+    {}
+	
+    complex& operator += (const complex&);
+	
+    double real() const {return re;}
+    double imag() const {return im;}
+private:	//包含需要存储的数据，只在内部使用
+    double re, im;
+
+    friend complex& __doapl(complex*, const complex&);
+};
+```
+使用例子
+【注：不可能在程序中直接调用构造函数，只能是创建对象，创建过程中相应的构造函数会被自行调用】
+```cpp
+{
+    complex c1(2,1);
+    complex c2;
+    complex* p = new complex(4);
+}
+```
