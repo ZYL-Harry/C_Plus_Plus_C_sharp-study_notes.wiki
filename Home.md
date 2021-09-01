@@ -1,1 +1,1 @@
-### c++ study notes
+### C++ study notes
