@@ -1,13 +1,13 @@
 ## Complex
 ### Header(头文件)中的防御式声明
-```ruby
+```cpp
 #ifndef __COMPLEX__
 #define __COMPLEX__
 ...
 #endif
 ```
 ### Header(头文件)的布局
-```
+```cpp
 #ifndef __COMPLEX__
 #define __COMPLEX__
 /*--------------------------------------------------------------------------*/
@@ -31,7 +31,7 @@ function...		//非成员函数的定义
 #endif
 ```
 ### class的声明(declaration)
-```
+```cpp
 class complex				/*class without pointer members(不带指针的类)*/
 {
 public:	
@@ -50,14 +50,14 @@ private:
 };
 ```
 使用complex的例子
-````
+````cpp
 {
     complex c1(2,1);
     complex c2;
 }
 ````
 ### class template(模板)简介
-```
+```cpp
 template<typename T>
 class complex
 {
@@ -76,7 +76,7 @@ private:
 };
 ```
 使用class template的例子
-```
+```cpp
 //使用模板时，此时才去定使用哪种类型，明确指出typename
 {
     complex<double> c1(2.5,1.5);	
