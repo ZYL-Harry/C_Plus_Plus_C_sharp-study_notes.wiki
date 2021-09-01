@@ -112,7 +112,7 @@ imag(const complex& x)
 ```
 ### access level(访问级别)
 * public：包含的是要被外界调用的函数
-* private：包含需要存储的数据，只能在内部使用
+* private：包含需要存储的数据
 ```cpp
 class complex
 {
@@ -152,7 +152,7 @@ public:
 	
     double real() const {return re;}
     double imag() const {return im;}
-private:	//包含需要存储的数据，只在内部使用
+private:
     double re, im;
 
     friend complex& __doapl(complex*, const complex&);
@@ -166,4 +166,62 @@ private:	//包含需要存储的数据，只在内部使用
     complex c2;
     complex* p = new complex(4);
 }
+```
+### constructor(ctor,构造函数)可以由很多个-overloading(重载)
+可以有相同名字、使用的是不同创建对象方法的多个函数-->对应不同的构造函数
+```cpp
+class complex
+{
+public:
+    complex(double r = 0; double i = 0)
+    :re(r),im(i)
+    {}
+	
+    /*complex():re(0),im(0){}<--错误：有默认参数值的函数后，不能再有无参数的函数，这样会引起冲？？？！！！*/
+	
+    complex& operator += (const complex&);
+	
+    double real() const {return re;}
+    double imag() const {return im;}
+private:
+    double re, im;
+
+    friend complex& __doapl(complex*, const complex&);
+};
+
+```
+从上面的程序中可以发现，在class body内部有函数
+```cpp
+    double real() const { return re; }
+```
+如果在class body外部有函数
+```cpp
+    void real(double r) { re = r; }
+```
+但是，两个real函数编译后的实际名称(取决于编译器)可能是：\
+(1)?real@Complex@@QBENXZ;\
+(2)?real@Complex@@QAENABN@Z\
+**所以，表面看起来相同的函数名，其实在编译器看来是不同的！！！**
+### const member functions(常量成员函数)
+函数分为两种：\
+1、会改变数据；\
+2、不会改变数据(如：仅有返回功能的函数)\
+**对于不会改变数据的函数，需要加上const保证程序的正确性**
+>如：若加入的函数参数是常量const，但是函数本身不是const，会改变常量的值，这就违反了规则，是错误的！！！
+```cpp
+class complex
+{
+public:
+    complex(double r = 0; double i = 0)
+    :re(r),im(i) 	//Initialization list
+    {}
+    complex& operator += (const complex&);
+	
+    double real() const {return re;}    //常量成员函数
+    double imag() const {return im;}    //常量成员函数
+private:
+    double re, im;
+
+    friend complex& __doapl(complex*, const complex&);
+};
 ```
