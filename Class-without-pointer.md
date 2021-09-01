@@ -38,7 +38,7 @@ public:
 	complex(double r = 0; double i = 0)
 	:re(r),im(i) 	//Initialization list
 	{}
-	complex& operator += (const complex&);	//在声明函数时，在不确定参数名称的情况下，只需写出参数类型即可
+	complex& operator += (const complex&);	    //在声明函数时，在不确定参数名称的情况下，只需写出参数类型即可
 	
 	/*有些函数在此直接定义，有些函数在class body外定义*/
 	double real() const {return re;}
@@ -46,6 +46,6 @@ public:
 private:
 	double re, im;
 
-	friend complex& __doapl(complex*, const complex&);	//在声明函数时，在不确定参数名称的情况下，只需写出参数类型即可
+	friend complex& __doapl(complex*, const complex&);    //在声明函数时，在不确定参数名称的情况下，只需写出参数类型即可
 };
 ```
