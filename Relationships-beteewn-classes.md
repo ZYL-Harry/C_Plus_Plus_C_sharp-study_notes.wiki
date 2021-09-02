@@ -202,6 +202,6 @@ main()
 ```
 #### Inheritance+Composition关系下的构造和析构
 1. 【Base<---(Derived--->Component)】\
-　　　　从内存的角度分析，Derived object中包含了Base part和Component part，且Base part和Component part是独立的
+　　　从内存的角度分析，Derived object中包含了Base part和Component part，且Base part和Component part是独立的
 2. 【(Base--->Component)<---Derived】\
-　　　　从内存的角度分析，Derived object中包含了Base part和Component part，且Component part是包含于Base part中的
+　　　从内存的角度分析，Derived object中包含了Base part和Component part，且Component part是包含于Base part中的
