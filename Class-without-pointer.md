@@ -336,3 +336,14 @@ private:
     c2.func(c1);
 }
 ```
+### operator overloading(操作符重载)
+#### member function(成员函数)
+**注：对于成员函数，系统自行提供参数this**
+```cpp
+/*成员函数*/
+inline complex&				   //return by reference 以防出现连串输出：c3 += c2 += c1;
+complex::operator += (const complex& r)	   //参数this是编译器编译的时候自动添加的，不需要写出
+{
+	return __doapl(this, r);
+}
+```
