@@ -383,6 +383,153 @@ __doapl(complex* ths, const complex& r)
 ```
 #### non-member function(非成员函数)
 **注：对于非成员函数，系统不会提供参数this**
->进行非成员函数的定义：考虑到加法可能在复数与实数之间进行，会有许多种方式，所以选择非成员函数\
-【区别：有无this】\
+>进行非成员函数的定义的原因：考虑到加法可能在复数与实数之间进行，会有许多种方式，所以选择非成员函数
+
+>【区别：有无this】
+
 >不是在更新旧的东西，而是会创建出新的东西--->>>所以绝不可以return by reference，因为其必定是个local object(临时对象),只能是return by value！！！
+
+* 非成员函数定义的例子1(加法)
+```cpp
+//complex--->临时对象[typename();]
+inline complex	                     //该函数产生新的东西，决不可return by reference，因为其返回的必定是个local object(临时变量)，只能是return by value
+operator + (const complex& x, const complex& y)
+{
+    return complex( real(x) + real(y), imag(x) + imag(y) );
+}
+
+inline complex                       //该函数产生新的东西，决不可return by reference，因为其返回的必定是个local object(临时变量)，只能是return by value
+operator + (const complex& x, double y)
+{
+    return complex( real(x) + y, imag(x) );
+}
+
+inline complex                       //该函数产生新的东西，决不可return by reference，因为其返回的必定是个local object(临时变量)，只能是return by value
+operator + (double x, const complex& y)
+{
+    return complex( x + real(y), imag(y) );
+}
+```
+调用上述非成员函数(加法)的例子
+```cpp
+{
+    complex c1(2,1);
+    complex c2;
+	
+    //产生新的值给左边的值
+    c2 = c1 + c2;
+    c2 = c1 + 5;
+    c2 = 7 + c1;
+}
+```
+* 非成员函数定义的例子(正、负)
+```cpp
+inline complex				//该函数没有产生新的东西，可以return by reference
+operator + (const complex& x)	
+{
+    return x;
+}
+
+inline complex				//该函数产生新的东西，决不可return by reference，因为其返回的必定是个local object(临时变量)，只能是return by value
+operator - (const complex& x)
+{
+    return complex(-real(x), -imag(x));
+}
+```
+调用上述非成员函数(正、负)的例子
+```cpp
+{
+    complex c1(2,1);
+    complex c2;
+	
+    cout << -c1;
+    cout << +c1;
+}
+```
+* 非成员函数定义的例子(等于)
+```cpp
+inline bool
+operator == (const complex& x, const complex& y)
+{
+    return real(x) == real(y) && imag(x) == imag(y);
+}
+
+inline bool
+operator == (const complex& x, double y)
+{
+    return real(x) == y && imag(x) == 0;
+}
+
+inline bool
+operator == (double x, const complex& y)
+{
+    return x == real(y) && imag(y) == 0;
+}
+```
+调用上述非成员函数(等于)的例子
+```cpp
+{
+    complex c1(2,1);
+    complex c2;
+	
+    cout << (c1 == c2);
+    cout << (c1 == 2);
+    cout << (0 == c2);
+}
+```
+* 非成员函数定义的例子(不等于)
+```cpp
+inline bool
+operator != (const complex& x, const complex& y)
+{
+    return real(x) != real(y) && imag(x) != imag(y);
+}
+
+inline bool
+operator != (const complex& x, double y)
+{
+    return real(x) != y && imag(x) != 0;
+}
+
+inline bool
+operator != (double x, const complex& y)
+{
+    return x != real(y) && imag(y) != 0;
+}
+```
+调用上述非成员函数(不等于)的例子
+```cpp
+{
+    complex c1(2,1);
+    complex c2;
+	
+    cout << (c1 != c2);
+    cout << (c1 != 2);
+    cout << (0 != c2);
+}
+```
+* 非成员函数定义的例子(共轭复数)
+```cpp
+inline complex
+conj(const complex& x)
+{
+    return complex(real(x), -imag(x));
+}
+
+/*输出函数*/
+#include<iostream.h>
+ostream&
+operator << (ostream& os, const complex& x)	
+/*重载运算符如果是成员函数，那么运算符左边的对象(编译器默认this)就必须是成员函数所属的class，就变成 s1 << cout 了，不符合习惯*/
+{
+    return os << '(' << real(x) << ',' << imag(x) << ')';
+}
+```
+调用上述非成员函数(共轭复数&输出)的例子
+```cpp
+{
+    complex c1(2,1);
+    cout << conj(c1);
+    cout << c1 << conj(c1);		//由于连串输出，所以只能用return by reference
+}
+```
