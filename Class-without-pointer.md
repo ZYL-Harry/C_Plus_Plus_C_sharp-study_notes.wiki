@@ -338,12 +338,51 @@ private:
 ```
 ### operator overloading(操作符重载)
 #### member function(成员函数)
-**注：对于成员函数，系统自行提供参数this**
+**注：对于成员函数，系统自行提供参数this**\
+程序
 ```cpp
 /*成员函数*/
 inline complex&				   //return by reference 以防出现连串输出：c3 += c2 += c1;
-complex::operator += (const complex& r)	   //参数this是编译器编译的时候自动添加的，不需要写出
+complex::operator += (const complex& r)
 {
 	return __doapl(this, r);
 }
+
+inline complex&	//return by reference
+__doapl(complex* ths, const complex& r)
+{
+    ths->re += r.re;
+    ths->im += r.im;
+    return *ths;	//传回指针数值，虽然传回的是指针数值，但是是以reference形式接收，传递者无需知道接收者是以reference形式接收
+}
 ```
+成员函数在程序运行中的实际样子
+```cpp
+inline complex&					//return by reference 以防出现连串输出：c3 += c2 += c1;
+complex::operator += (this, const complex& r)	//参数this是编译器编译的时候自动添加的，不需要写出
+{
+    return __doapl(this, r);
+}
+
+inline complex&	//return by reference
+__doapl(complex* ths, const complex& r)
+{
+    ths->re += r.re;
+    ths->im += r.im;
+    return *ths;	//传回指针数值，虽然传回的是指针数值，但是是以reference形式接收，传递者无需知道接收者是以reference形式接收
+}
+```
+例子
+```cpp
+{
+    complex c1(2,1);
+    complex c2(5);
+	
+    c2 += c1;	//结果值给左边的值
+}
+```
+#### non-member function(非成员函数)
+**注：对于非成员函数，系统不会提供参数this**
+>进行非成员函数的定义：考虑到加法可能在复数与实数之间进行，会有许多种方式，所以选择非成员函数\
+【区别：有无this】\
+>不是在更新旧的东西，而是会创建出新的东西--->>>所以绝不可以return by reference，因为其必定是个local object(临时对象),只能是return by value！！！
