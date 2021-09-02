@@ -4,7 +4,7 @@
 * Delegation(委托)
 * Inheritance(继承)
 ### Composition(复合)
-Composition(复合)，表示has-a\
+Composition(复合)，表示has-a
 #### Composition(复合)的方法与示例
 * Method：Adepter
 ```cpp
@@ -156,3 +156,52 @@ public:
 class Rectangle:public Shape { ... };
 class Ellipse:public Shape { ... };
 ```
+#### Inheritance(继承)的完整示例
+【CDocument(Base)<---CMyDoc(Derived)】
+* 父类---Base：
+```cpp
+class CDocument 
+{
+public:
+    void OnFileOpen();
+    virtual void Serialize() {  };
+};
+```
+* 父类的成员函数的定义：
+```cpp
+CDocument::OnFileOpen()
+{
+    //每个cout输出代表一个实际操作
+    cout << "dialog..." <<endl;
+    cout << "check file status..." << endl;
+    cout << "open file..." << endl;
+    Serialize()	//在使用CDocument::OnFileOpen函数时，在运行到使用Serialize函数时，重新回到子函数中使用子函数中的虚函数Serialize
+    cout << "close file..." << endl;
+    cout << "update all views..." << endl;
+}
+```
+* 子类---Derived
+```cpp
+class CMyDoc:public CDocument
+{
+    virtual Serialize() 
+    { 
+        //只有应用程序本身才知道如何读取自己的文件
+        cout << "CMyDoc::Serialize()" << endl;
+    }
+};
+```
+* 主函数：
+```cpp
+main()
+{
+    CMyDoc myDoc;
+    ...
+    myDoc.OnFileOpen();	//直接使用父类的函数CDocument::OnFileOpen(&myDoc);
+}
+```
+#### Inheritance+Composition关系下的构造和析构
+1. 【Base<---(Derived--->Component)】\
+　　　　从内存的角度分析，Derived object中包含了Base part和Component part，且Base part和Component part是独立的
+2. 【(Base--->Component)<---Derived】\
+　　　　从内存的角度分析，Derived object中包含了Base part和Component part，且Component part是包含于Base part中的
