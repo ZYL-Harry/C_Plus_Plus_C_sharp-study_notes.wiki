@@ -51,3 +51,15 @@ int main()
 }
 ```
   其中c3是global object，其生命在整个程序结束之后才结束，可以将其视为一种static object，其作用域是整个程序
+### heap objects的生命期
+```cpp
+class Complex { ... };
+...
+{
+    Complex* p = new Complex;;
+    ...
+    delete p;
+}
+```
+>其中p所指向的是heap object，其生命在它被delete之后结束 
+>>防止出现内存泄漏(memory leak)【内存是重要而有限的资源】，因为当作用域结束，p所指向的heap object仍然存在【动态分布的内容仍然存在，memory中有一块仍被占用，但指针本身被删除】，但指针p的生命却结束，作用域之外再也看不到p
