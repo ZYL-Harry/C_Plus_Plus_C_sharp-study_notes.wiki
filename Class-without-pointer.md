@@ -225,3 +225,114 @@ private:
     friend complex& __doapl(complex*, const complex&);
 };
 ```
+### 参数传递
+* pass by value
+* pass by reference(to const)
+**注：尽量pass by reference，因为效率通常较高，而且如果传入的数不希望被改变就需要添加const**
+```cpp
+class complex
+{
+public:
+    complex(double r = 0; double i = 0)		        //pass by value
+    :re(r),im(i) 	//Initialization list
+    {}
+    complex& operator += (const complex&);	        //pass by reference
+	
+    double real() const {return re;}
+    double imag() const {return im;}
+private:
+    double re, im;
+
+    friend complex& __doapl(complex*, const complex&);	//pass by reference
+};
+```
+```cpp
+ostream&
+operator << (ostream& os, const complex& x)	        //pass by reference
+{
+	return os << '(' << real(x) << ',' << imag(x) << ')';
+}
+```
+### 返回值传递
+* return by value
+* return by reference(to const)
+**注：尽量return by reference，因为效率**
+```cpp
+class complex
+{
+public:
+    complex(double r = 0; double i = 0)
+    :re(r),im(i) 	//Initialization list
+    {}
+    complex& operator += (const complex&);	        //return by reference
+	
+    double real() const {return re;}		        //return by value
+    double imag() const {return im;}		        //return by value
+private:
+    double re, im;
+
+    friend complex& __doapl(complex*, const complex&);	//return by reference
+};
+```
+```cpp
+ostream&	                                        //return by reference
+operator << (ostream& os, const complex& x)
+{
+	return os << '(' << real(x) << ',' << imag(x) << ')';
+}
+```
+### friend(友元)
+* 朋友：直接拿private中的数据
+* 非朋友：只能通过函数才能拿到private中的数据
+```cpp
+class complex
+{
+public:
+    complex(double r = 0; double i = 0)
+    :re(r),im(i) 	//Initialization list
+    {}
+    complex& operator += (const complex&);
+	
+    double real() const {return re;}
+    double imag() const {return im;}
+private:
+    double re, im;
+
+    friend complex& __doapl(complex*, const complex&);    //友元
+};
+```
+```cpp
+inline complex&
+__doapl(complex* ths, const complex& r)
+{
+    /*（友元函数中？）可以自由取得friend的private的成员值*/
+    ths->re += r.re;
+    ths->im += r.im;
+    return *ths;
+}
+```
+相同class的各个objects互为friends
+```cpp
+class complex
+{
+public:
+    complex(double r = 0; double i = 0)
+    :re(r),im(i) 	//Initialization list
+    {}
+	
+    int func(const complex& param)
+    { return param.re + param.im; }	//因为param和this都是相同class(complex)的对象，所以可以互为友元(friend)
+	
+private:
+    double re, im;
+};
+```
+使用例子
+```cpp
+{
+    complex c1(2,1);
+    complex c2;
+		
+    c2.func(c1);
+}
+```
