@@ -9,4 +9,45 @@
 * Heap(堆)(system heap)\
   指由操作系统提供的一堆global内存空间，程序可动态分配(dynamic allocated)从中获得若干区块(blocks)\
 	【理解：调用时，对象/变量由global中动态分配得到空间】\
-  --->>>对于heap，需要在离开作用域前，需要写析构函数来delete它！！！
+  --->>>对于heap，需要在离开作用域前，需要写析构函数来delete它！！！\
+举例
+```cpp
+class Complex { ... };
+...
+{
+    Complex c1(1,2);			//c1所占用的空间来自stack
+    Complex* p = new Complex(3);	//Complex(3)是个临时对象 ，其所占用的空间乃是以new自heap动态分配而得，由p指向
+}
+```
+### stack objects的生命期
+```cpp
+class Complex { ... };
+...
+{
+    Complex c1(1,2);
+}
+```
+  其中的c1是stack object，其生命在作用域(scope)结束之后，就结束了，\
+  这种作用域内的object，又称为auto object，因为它会被自动删除(由系统自行产生的析构函数来delete)
+### static local objects的生命期
+```cpp
+class Complex { ... };
+...
+{
+    static Complex c2(1,2);
+}
+```
+  其中的c2是static local object，其生命在作用域结束之后，仍然存在，直到整个程序结束
+### global objects的生命期
+global objects------写在所有作用域(大括号)之外
+```cpp
+class Complex { ... };
+...
+Complex c3(1,2);	//global object
+
+int main()
+{
+    ...
+}
+```
+  其中c3是global object，其生命在整个程序结束之后才结束，可以将其视为一种static object，其作用域是整个程序
