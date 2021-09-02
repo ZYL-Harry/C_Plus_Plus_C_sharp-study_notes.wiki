@@ -389,7 +389,7 @@ __doapl(complex* ths, const complex& r)
 
 >不是在更新旧的东西，而是会创建出新的东西--->>>所以绝不可以return by reference，因为其必定是个local object(临时对象),只能是return by value！！！
 
-* 非成员函数定义的例子1(加法)
+* 非成员函数定义的例子(加法)
 ```cpp
 //complex--->临时对象[typename();]
 inline complex	                     //该函数产生新的东西，决不可return by reference，因为其返回的必定是个local object(临时变量)，只能是return by value
