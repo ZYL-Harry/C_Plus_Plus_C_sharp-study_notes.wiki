@@ -110,3 +110,191 @@ operator delete(ps);		//释放内存，内部调用free(ps)---------删除字符
 }
 ```
 **只有这样写能知道删除数组，要调用3次析构函数去删除动态分配的内容；否则动态分配的内容删不全（只调用1次析构函数）**
+###进一步补充
+#### static
+* 对于data：
+1. data members
+2. static data members(如：利润)
+* 对于function：
+1. member functions(同一个函数，通过this pointer来处理对象)
+2. static member functions(没有this pointer，只能处理(存取)静态数据)\
+举例：\
+member functions：
+```cpp
+class complex
+{
+    public:
+    double real() const { return this->re; }
+};
+
+{
+    complex c1, c2, c3;
+    cout << c1.real();			//--------->>>cout << complex::real(&c1);
+    cout << c2.real();			//--------->>>cout << complex::real(&c2);
+}
+```
+关于静态数据和静态函数的例子
+```cpp
+class Account
+{
+public:
+    tatic double m_rate(5.0);		//静态数据的声明
+    static void set_rate(const double& x) { m_rate = x; }		
+};
+double Account::m_rate = 8.0;		//静态数据的定义：静态数据在类的外面需要进行定义（初始化）
+/*静态数据：脱离对象，属于类！！！***/
+
+int main()
+{
+    Account::set_rate(5.0);		//1、通过【class name】来调用静态函数
+	
+    Account a;
+    a.set_rate(7.0);			//2、直接用静态数据【object】来调用静态函数
+}
+```
+#### 把构造函数(ctors)放在private区
+在private中创建构造函数，意味着只有自己能创建唯一一个对象(数据)，然后，在public中设计一个函数来取出这唯一的a\
+例子：
+```cpp
+class A 
+{
+public:
+    static A& getInstance(return a;);
+    setup(){ ... }
+private：
+    A();
+    A(const A& rhs);	//private中的构造函数(ctors)
+    static A a;
+    ...
+};
+A& A::getInstance()
+{
+    static A a;		//在函数里定义，这样只有使用时才能出现数据，而不占用空间
+    return a;
+}
+```
+执行语句：
+```cpp
+A::getInstance().setup();
+```
+#### cout
+```cpp
+class ostream:virtual public iostream
+{
+public:
+    ostream& operator<<(char c);
+    ostream& operator<<(unsigned char c) { return(*this) << (char)c };
+    ostream& operator<<(signed char c) { return(*this) << (char)c };
+    ostream& operator<<(const char *s);
+    ostream& operator<<(const unsigned char *s)
+        { return (*this) << (const char*)s; }
+    ostream& operator<<(const signed char *s)
+        { return (*this) << (const char*)s; }
+    ostream& operator<<(const void *p);
+    ostream& operator<<(int n);
+    ostream& operator<<(unsigned int n);
+    ostream& operator<<(long n);
+    ostream& operator<<(unsigned long n);
+    ...
+}
+```
+#### class template(类模板)
+```cpp
+template<typename T>
+class complex
+{
+public:	
+    complex(T r = 0; T i = 0)
+    :re(r),im(i) 	//Initialization list
+    {}
+    complex& operator += (const complex&);
+	
+    T real() const {return re;}
+    T imag() const {return im;}
+private:
+    T re, im;
+
+    friend complex& __doapl(complex*, const complex&);
+};
+```
+使用例子
+```cpp
+//使用时，需要明确指出typename
+{
+    complex<double> c1(2.5,1.5);	
+    complex<int> c2(2,6);
+}
+```
+#### function template(函数模板)
+```cpp
+Template <class T>
+inline
+const T& min(const T& a, const T& b)
+{
+	return b < a ? b : a;
+}
+```
+在使用函数模板中的函数时，编译器会对function template进行引数推荐(argument deduction)\
+例子：\
+模板语句：
+```cpp
+Template <class T>
+inline
+const T& min(const T& a, const T& b)
+{
+    return b < a ? b : a;
+}
+```
+基本语句：
+```cpp
+class stone
+{
+public:
+    stone(int w, int h, int we)
+    :_w(w), _h(h), _weight(we)
+    {  }
+    bool operator < (const stone& rhs) const
+    { return _weight < rhs._weight; }
+private:
+    int _w, _h, _weight;
+};
+```
+调用语句：
+```cpp
+{
+   stone r1(2,3), r2(3,3), r3;
+   r3 = min(r1, r2);			//引数推导的结果，T为stone，于是调用stone::operator<
+}
+```
+#### namespace
+定义：所有写的东西被包装在一个单元里，自己定义时也可以分段来写\
+【C++标准程序库中的所有标识符都被定义于一个名为std的namespace中】
+```cpp
+namespace std
+{
+...
+}
+```
+两种使用方式：
+1. using directive
+```cpp
+#include<iostream.h>
+using namespace std;
+int main()
+{
+    cin << ...;			//把std全部打开，于是在使用其中的内容时不用写全名
+    cout << ...;
+    return 0;
+}
+```
+2. using declaration
+```cpp
+#include<iostream.h>
+using std::cout;
+int main()
+{
+    std::cin << ...;	//一条一条打开std，于是在使用已经打开的内容时不用加全名，其余的使用时需要加全名
+    cout << ...;
+    return 0;
+}
+```
