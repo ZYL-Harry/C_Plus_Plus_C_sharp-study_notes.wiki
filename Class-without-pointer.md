@@ -227,7 +227,7 @@ private:
 ```
 ### 参数传递
 * pass by value
-* pass by reference(to const)
+* pass by reference(to const)\
 **注：尽量pass by reference，因为效率通常较高，而且如果传入的数不希望被改变就需要添加const**
 ```cpp
 class complex
@@ -255,7 +255,7 @@ operator << (ostream& os, const complex& x)	        //pass by reference
 ```
 ### 返回值传递
 * return by value
-* return by reference(to const)
+* return by reference(to const)\
 **注：尽量return by reference，因为效率**
 ```cpp
 class complex
