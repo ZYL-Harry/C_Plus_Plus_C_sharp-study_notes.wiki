@@ -75,3 +75,17 @@ Complex *pc;
 void* mem = operator new (sizeof(Complex));		//分配内存          ------>>>其内部调用malloc(n)
 pc = static_cast<Complex*>(mem);			//转型(void->Complex)
 pc->Complex::Complex(1,2);				//构造函数(ctor)	    ------>>>Complex::Complex(this,1,2);    //this即pc
+```
+### delete的语法
+规则：先调用dtor，在释放memory\
+**【注：对于new语句构造的heap，要自行写delete，对于非指针没有必要，没有动态分配的内容，系统自动生成delete】**
+```cpp
+String* ps = new String("Hello");
+...
+delete ps;
+```
+编译器转化为：
+```cpp
+String:~String(ps);		//析构函数---------先删除动态分布的内容
+operator delete(ps);		//释放内存，内部调用free(ps)---------删除字符串本身的指针
+```
