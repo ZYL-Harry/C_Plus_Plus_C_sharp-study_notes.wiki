@@ -1,1 +1,158 @@
 ## Relationships beteewn classes
+**三种关系：**
+* Composition(复合)
+* Delegation(委托)
+* Inheritance(继承)
+### Composition(复合)
+Composition(复合)，表示has-a\
+#### Composition(复合)的方法与示例
+* Method：Adepter
+```cpp
+template <class T>
+class queue
+{
+...
+protected:
+    deque<T> c;		//底层容器
+public:
+　　/*底层容器的函数换一种面貌出现------deque的功能开放给queue使用【queue--->deque】*/
+    bool empty() const { return c.empty(); }
+    size_type size() const { return c.size(); }
+    reference front() { return c.front(); }
+    reference back() { return c.back(); }
+	
+    void push(const value_type& x) { c.push_back(x); }
+    void pop() { c.pop_front(); }
+};
+```
+#### Composition(复合)关系下的内存大小：
+例子：\
+【queue--->deque--->Itr】
+```cpp
+/*Sizeof:40*/
+template <class T>
+class queue
+{
+protected:
+	deque<T> c;
+	...
+};
+```
+```cpp
+/*Sizeof:16*2+4+4*/
+template<class T>
+class deque
+{
+protected:
+	Itr<T> start;
+	Itr<T> finish;
+	T** map;
+	unsigned int map_size;
+};
+```
+```cpp
+/*Sizeof:4*4*/
+template <class T>
+struct Itr
+{
+	T* cur;
+	T* first;
+	T* last;
+	T** node;
+	...
+};
+```
+#### Composition(复合)关系下的构造和析构
+**【从内存的角度分析，Container object是包含了Component part的】**
+* 构造：由内而外\
+　　　　Container的构造函数首先调用Component的default构造函数(如果是有特殊要求的构造函数而非默认的，则需要自己写)，然后才执行自己的构造函数\
+　　　　范例：\
+　　　　　　　　`Container::Container(...):Component() { ... };	//注意：其中Component的构造函数在构造函数的初始化部分进行`
+* 析构：由外而内\
+　　　　Container的析构函数首先执行自己的析构函数，然后才调用Component的析构函数\
+　　　　范例：\
+　　　　　　　　`Container::~Container(...) { ... ~Component() };`
+### Delegation(委托)
+Delegation(委托)------Composition by reference\
+【对比Composition的好处是：因为是指针，所以包含项可能没有产生，而选择Composition的时候一定同时产生】
+#### Delegation(委托)的方法与示例
+* Method：Handle/Body(pimpl)
+```cpp
+class String
+{
+public:
+	String();
+	String(const char* s);
+	String(const String& s);				//拷贝构造函数
+	String &operator = (const String& s);	//拷贝赋值函数
+	~String();								//析构函数
+...
+private:
+	StringRep* rep;		//pimpl【String--->StringRep】
+};
+//提供接口
+
+#include "String.hpp"
+namespce
+{
+class StringRep
+{
+friend class String;
+	StringRep(const char* s);
+	~StringRep();
+	int count;
+	char* rep;
+};
+}
+//具体工作
+```
+另：如果想改变其中的一个值，因为是指针，所以不能直接改变数值，需要通过拷贝蓝本，再进行数据的改变[copy out write]
+### Inheritance(继承)
+Inheritance(继承)，表示is-a\
+父类(Base)的数据可以完全继承到子类(Derived)
+#### Inheritance(继承)的示例
+【Base<---Derived】
+```cpp
+/*父类(Base)*/
+struct _List_node_base
+{
+    _List_node_base* _M_next;
+    _List_node_base* _M_prev;
+};
+
+/*子类(Derived)*/
+template<typename _Tp>
+struct _List_node_base
+    :public _List_node_base	//可以直接使用父类的语句/数据
+{
+    _Tp _M_data;	
+};
+```
+#### Inheritance(继承)关系下的构造和析构
+**【从内存的角度分析，子类(Derived)是大于父类(Base)的】**
+* 构造：由内而外\
+　　　　Derived的构造函数首先调用Base的default构造函数(如果是有特殊要求的构造函数而非默认的，则需要自己写)，然后才执行自己的构造函数\
+　　　　范例：\
+　　　　　　　　`Derived::Derived(...):Base() { ... };	//注意：其中Base的构造函数在构造函数的初始化部分进行`
+* 析构：由外而内\
+　　　　Derived的析构函数首先执行自己的析构函数，然后才调用Base的析构函数\
+　　　　范例：\
+　　　　　　　　`Derived::~Derived(...) { ... ~Base() };	//注意：base class的析构函数(dtor)必须是virtual，否则会出现undefined behavior`
+#### Inheritance(继承) with virtual function(虚函数)
+函数的三种类型：
+1. non-virtual函数：不希望derived class重新定义(override,覆写)它
+2. virtual函数：希望derived class重新定义(override,覆写)它，且事先对它已有默认定义
+3. pure virtual函数：希望derived class一定要重新定义(voerride,覆写)它，事先对它没有默认定义\
+例子：
+```cpp
+class Shape
+{
+public:
+	virtual void draw() const = 0;				//pure virtual
+	virtual void error(const std::string& msg);	//impure virtual
+	int objectID() const;						//non-virtual
+	...
+};
+class Rectangle:public Shape { ... };
+class Ellipse:public Shape { ... };
+```
