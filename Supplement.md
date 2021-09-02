@@ -89,3 +89,24 @@ delete ps;
 String:~String(ps);		//析构函数---------先删除动态分布的内容
 operator delete(ps);		//释放内存，内部调用free(ps)---------删除字符串本身的指针
 ```
+### 内存的分配
+#### 非数组
+* 动态分配所得的内存块(memory block),in VC：
+* 对于类Complex(8 bits)，对于类String(4 bits)---指针--->>>【主要】
+* 处于调试模块时，Complex object上有8个debug header，Complex object下有1个debug header;对于非调试模块，则不需要--->>>【区别(调试模式&非调试模式)】
+* 其两端均有cookie块---------用于记录长度( 长度(十进制)的16进制 )，调用函数库的malloc函数，最后一位代表收/发(收:0,发:1)，分配是发
+* 由于VC操作系统系统每一个区块(内存块)一定是16的倍数，所以，如果区块存储量不是16的倍数，则需要另加空快填补
+#### 数组
+* 动态分配所得的array
+如：Complex* p = new Complex[3];	String* p = new String[3];\
+--->>>基本同上(非数组)--->>>数组的内存块连在一起
+### array new & array delete
+**【array new 一定要搭配array delete】**
+```cpp
+{
+    String* p = new String[3];
+    ...
+    delete[] p;	    //唤起3次析构函数dtor--------->>>错误：delete p;	//仅唤起1次析构函数dtor
+}
+```
+**只有这样写能知道删除数组，要调用3次析构函数去删除动态分配的内容；否则动态分配的内容删不全（只调用1次析构函数）**
