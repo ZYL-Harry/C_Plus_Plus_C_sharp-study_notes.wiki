@@ -200,8 +200,162 @@ main()
     myDoc.OnFileOpen();	//直接使用父类的函数CDocument::OnFileOpen(&myDoc);
 }
 ```
-#### Inheritance+Composition关系下的构造和析构
+### Inheritance(继承)+Composition(复合)
+#### Inheritance(继承)+Composition(复合)关系下的构造和析构
 1. 【Base<---(Derived--->Component)】\
 　　　从内存的角度分析，Derived object中包含了Base part和Component part，且Base part和Component part是独立的
 2. 【(Base--->Component)<---Derived】\
 　　　从内存的角度分析，Derived object中包含了Base part和Component part，且Component part是包含于Base part中的
+### Delegation(委托)+Inheritance(继承)
+* Method1：Observer\
+　　用于多框图同时工作，互相匹配通知\
+例子：
+【Subject(Container)<---Observer(Component)】
+```cpp
+class Subject
+{
+    int m_value;
+    vector<Observer*>m_views;
+public:
+    void attach(Observer* obs)
+    {
+        m_views.push_back(obs);
+    }
+    void set_val(int value)
+    {
+        m_value = value;
+        notify();
+    }
+    void notify()
+    {
+        for(int i=0; i<m_vies.size(); ++i)
+            m_views[i]->update(this, m_value);
+    }
+};
+class Observer
+{
+public:
+    virtual void update(Subject* sub, int value) = 0;
+};
+```
+* Method2：Composite\
+　　对于file system：Composite不仅需要存放左边的file，也需要存放右边的其他的Composite\
+例子：\
+父类---Base：
+```cpp
+class Component
+{
+    int value;
+public:
+    Component(int val) { value = val; }
+    virtual void add(Component*) {  }
+};
+```
+子类1---Derived：
+```cpp
+class Primitive:public Component
+{
+public:
+    Primitive(int val):Component(val) {  }
+};
+```
+子类2---Derived：
+```cpp
+class Composite:public Component
+{
+    vector<Component*>c;
+public:
+    Composite(int val):Component(val) {  }
+    void add(Component* elem)
+    {
+        c.push_back(elem);
+    }
+};
+```
+* Method3：Prototype\
+例子：
+```cpp
+#include<iostream.h>
+enum imageType
+{
+	LSAT,SPOT
+};
+```
+父类---Base
+```cpp
+class Image
+{
+public:
+    virtual void draw() = 0;
+    static Image *findAndClone(imageType);
+protected:
+    virtual imageType returnType() = ;
+    virtual Image *clone() = 0;
+    //AS each subclass of Image is declared, it registers its prototype
+    static void addPrototype(Image *image)
+    {
+        _prototypes[_nextSlot++] = image;
+    }
+private:
+    //addPrototype() save each registered prototype here
+    static Image *_prototypes[10];
+    static int _nextSlot;
+};
+Image *Image::prototypes[];
+int Image::_nextSlot;
+//Client calls this public static member function when it needs an instance of an Image subclass
+Image *Image::findAndClone(imageType tyoe)
+{
+    for(int i=0; i<_nextSlot; i++)
+        if(_prototypes[i]->returnType() == type)
+            return _prototypes[i]->clone();
+}
+```
+子类1---Derived
+```cpp
+class LandSatImage:public Image
+{
+public:
+    imageType returnType()
+    {
+        return LSAT;
+    }
+    void draw()
+    {
+        cout << "LandSatImage::draw" << _id << endl;
+    }
+    //When clone() is called, call the one-argument ctor with a dummy arg
+    Image *clone()
+    {
+        return new LandSatImage(1);
+    }
+protected:
+    //This is only called from clone()
+    LandSatImage(int dummy)
+    {
+        _id = count++;
+    }
+private:
+    //Mechanism for initializing an Image subclass-this causes the default ctor to be called, which registers the subclass's prototype
+    static LandSatImage
+    //This is only called when the private static data member is inited
+    LandSatImage()
+    {
+        addPrototype();
+    }
+    //Nominal "state" per instance mechanism
+    int _id;
+    static int count;
+};
+//Register the subclass's prototype
+LandSatImage LandSatImage::
+//Initialize the "state" per instance mechanism
+int LandSatImage::count = 1;
+```
+子类2---Derived
+```cpp
+class SpotImage:public Image
+{
+    ...
+};
+```
