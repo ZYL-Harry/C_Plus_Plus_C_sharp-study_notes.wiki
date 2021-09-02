@@ -94,3 +94,61 @@ String::String()
     delete[] m_data;
 }
 ```
+### copy ctor(拷贝构造函数)
+**深拷贝**
+```cpp
+inline
+String::String(const String& str)
+{
+    m_data = new char [ strlen(str.m_data) + 1 ];
+    strcpy(m_data, str.m_data);
+}
+```
+使用例子
+```cpp
+{
+    String s1("hello");
+	
+    String s2(s1);
+}
+```
+### copy assignment operator(拷贝赋值函数)
+```cpp
+inline 
+String& String::operator = (const String& str)
+{
+    /*检测是否是自我赋值(self assignment)
+	一定要进行自我检测，否则在第1步删除this.m_data时旧的内容就为空(因为若想要拷贝的是自己，则左右pointers指向同一个memory block)，就无法完成拷贝赋值操作了*/
+    if(this == &str)
+        return *this;
+	
+    delete[] m_data;					//1.先删除原先this.m_data
+    m_data = new char [ strlen(str.m_data) + 1 ];	//2.产生一个新的一样大的m_data
+    strcpy(m_data, str.m_data);				//3.拷贝str.m_data到this.m_data
+    return *this;
+}
+```
+使用例子
+```cpp
+{
+    String s1("hello");
+
+    String s2 = s1;
+}
+```
+### output函数
+```cpp
+#include<iostream.h>
+ostream& operator << (ostream& os, const String& str)
+{
+    os << str.get_c_str();
+    return os;
+}
+```
+使用例子
+```cpp
+{
+    String s1("hello");
+    cout << s1;
+}
+```
