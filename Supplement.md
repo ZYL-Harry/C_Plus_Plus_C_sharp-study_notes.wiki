@@ -63,3 +63,15 @@ class Complex { ... };
 ```
 >其中p所指向的是heap object，其生命在它被delete之后结束 
 >>防止出现内存泄漏(memory leak)【内存是重要而有限的资源】，因为当作用域结束，p所指向的heap object仍然存在【动态分布的内容仍然存在，memory中有一块仍被占用，但指针本身被删除】，但指针p的生命却结束，作用域之外再也看不到p
+### new的语法
+规则：先分配memory，在调用ctor
+语句：
+```cpp
+Complex* pc = new Complex(1,2);
+```
+编译器转化为：
+```cpp
+Complex *pc;
+void* mem = operator new (sizeof(Complex));		//分配内存          ------>>>其内部调用malloc(n)
+pc = static_cast<Complex*>(mem);			//转型(void->Complex)
+pc->Complex::Complex(1,2);				//构造函数(ctor)	    ------>>>Complex::Complex(this,1,2);    //this即pc
