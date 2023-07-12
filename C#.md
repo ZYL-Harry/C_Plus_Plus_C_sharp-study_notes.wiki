@@ -59,3 +59,8 @@ _**C#是完全面向对象的编程语言**_
   > myVariable = "Mr. OK";
   > Console.WriteLine(myVariable);
   >```
+  >> 输出：
+  >>```
+  >> 100
+  >> Mr. OK
+  >>```
