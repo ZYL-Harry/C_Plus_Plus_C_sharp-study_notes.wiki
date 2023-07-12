@@ -69,7 +69,7 @@ _**C#是完全面向对象的编程语言**_
   ![image](https://github.com/ZYL-Harry/C_Plus_Plus-study_notes/assets/78890300/8c6592d8-f09f-4183-9d00-3615b43a3e73)
 ### 栈和堆
 * 关于栈和堆的具体内容参见：[栈和堆](https://github.com/ZYL-Harry/C_Plus_Plus-study_notes/wiki/Supplement#stack%E6%A0%88%E5%92%8Cheap%E5%A0%86)
-* 栈溢出
+* 栈溢出（StackOverflow）
   ```C#
   //由于陷入死循环，不断在新方法（函数）中生成x，导致栈溢出
   public void BadMethod()
