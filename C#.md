@@ -67,3 +67,11 @@ _**C#是完全面向对象的编程语言**_
 * **查看数据类型方法：** `Type myType = typeof(Form);`
 * **类型在C#中的作用：** \
   ![image](https://github.com/ZYL-Harry/C_Plus_Plus-study_notes/assets/78890300/8c6592d8-f09f-4183-9d00-3615b43a3e73)
+* 栈溢出
+  ```C#
+  public void BadMethod()
+  {
+    int x = 100;
+    this.BadMethod();
+  }
+  ```
