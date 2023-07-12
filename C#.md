@@ -52,7 +52,7 @@ _**C#是完全面向对象的编程语言**_
 * **定义：** A data type is a homogeneous collection of values, effectively presented, equipped with a set of operators which manipulate these values.
 * 数据在内存中存储时的型号，不同类型数据需要占有的内存量不同
 * 编程语言的数据类型与数学中的数据类型不完全相同
-* **强类型语言&弱类型语言：** 编程语言受数据类型的约束的强弱，**C#属于强类型数据，引入`dynamic`来模仿弱类型**
+* **强类型语言&弱类型语言：** 编程语言受数据类型的约束的强弱，**C#属于强类型数据，引入`dynamic`来模仿弱类型语言**
   > ```C#
   > dynamic myVariable = 100;
   > Console.WriteLine(myVariable);
