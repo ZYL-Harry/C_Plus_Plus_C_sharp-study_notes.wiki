@@ -78,5 +78,4 @@ _**C#是完全面向对象的编程语言**_
     this.BadMethod();
   }
   ```
-* 使用Performance Monitor查看进程中内存的使用：示例，堆内存\
-  <video src="C:/Users/zhang/Desktop/屏幕录制 2023-07-12 180233 - Trim.mp4"></video>
+* 使用Performance Monitor查看进程中内存的使用
