@@ -64,4 +64,4 @@ _**C#是完全面向对象的编程语言**_
   >> 100
   >> Mr. OK
   >>```
-* **查看数据类型方法：**`Type myType = typeof(Form);`
+* **查看数据类型方法：** `Type myType = typeof(Form);`
