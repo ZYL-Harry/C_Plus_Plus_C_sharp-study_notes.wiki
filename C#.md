@@ -43,8 +43,13 @@ _**C#是完全面向对象的编程语言**_
 * **注释与空白**
 * 其中，关键字、操作符、标识符、标点符号、文本统称为**标记（Token）**
 ## 类型、变量、方法
-* **类型（Type）：** int（整型）、long（长整型）、float（单精度浮点型）、double（双精度浮点型）……
+* **类型（Type）：** int（整型，32位）、long（长整型，64位）、float（单精度浮点型，）、double（双精度浮点型）……
 * **变量（数据）：** 声明、使用
 * **方法（函数，算法）：** 声明、调用
 * **程序 = 变量 + 算法**
 # 类型、变量、对象
+## 类型
+* **定义：** A data type is a homogeneous collection of values, effectively presented, equipped with a set of operators which manipulate these values.
+* 数据在内存中存储时的型号，不同类型数据需要占有的内存量不同
+* 编程语言的数据类型与数学中的数据类型不完全相同
+* **强类型语言&弱类型语言：** 编程语言受数据类型的约束的强弱，**C#属于强类型数据**
