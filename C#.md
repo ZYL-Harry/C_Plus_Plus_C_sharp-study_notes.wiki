@@ -69,6 +69,7 @@ _**C#是完全面向对象的编程语言**_
   ![image](https://github.com/ZYL-Harry/C_Plus_Plus-study_notes/assets/78890300/8c6592d8-f09f-4183-9d00-3615b43a3e73)
 * 栈溢出
   ```C#
+  //由于陷入死循环，不断在新方法（函数）中生成x，导致栈溢出
   public void BadMethod()
   {
     int x = 100;
