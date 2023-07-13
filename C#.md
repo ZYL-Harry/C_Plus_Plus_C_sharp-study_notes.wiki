@@ -50,6 +50,12 @@ _**C#是完全面向对象的编程语言**_
 # 类型、变量、对象
 ## 类型
 * **定义：** A data type is a homogeneous collection of values, effectively presented, equipped with a set of operators which manipulate these values.
+* C#五大数据类型：
+  * 类（Class）：Windows，Forms，Console，String……
+  * 结构体（Structure）：int32，int64，single，double……
+  * 枚举（Enumeration）：HorizontalAlignment，Visibility……
+  * 接口（Interface）
+  * 委托（Delegates）
 * 数据在内存中存储时的型号，不同类型数据需要占有的内存量不同
 * 编程语言的数据类型与数学中的数据类型不完全相同
 * **强类型语言&弱类型语言：** 编程语言受数据类型的约束的强弱，**C#属于强类型数据，引入`dynamic`来模仿弱类型语言**
@@ -79,3 +85,4 @@ _**C#是完全面向对象的编程语言**_
   }
   ```
 * 使用Performance Monitor查看进程中内存的使用：[监控堆内存教程视频](https://s19.aconvert.com/convert/p3r68-cdx67/4y65d-hy6xi.gif)
+## 类型系统
