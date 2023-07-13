@@ -89,10 +89,38 @@ _**C#是完全面向对象的编程语言**_
 * **用途：** 存储数据，表示存储位置
 * 每个变量对应一个存储类型
 * **变量的七种类型：**
-  * 静态变量
-  * 实例变量（成员变量）
-  * 数组元素
-  * 值参数
+  * 静态变量：
+    ```C#
+    public static int Amount;
+    ```
+  * 实例变量（成员变量）:
+    ```C#
+    public int Age;
+    ```
+  * 数组元素：
+    ```C#
+    int[] array = new int[100];
+    array[0] = 1;
+    ```
+  * 值参数：
+    ```C#
+    public static double Add(double a, double b)
+    {
+      ...
+    }
+    ```
   * 引用参数
+    ```C#
+    public static double Add(ref double a, ref double b)
+    {
+      ...
+    }
+    ```
   * 输出形参
+    ```C#
+    public static double Add(out double a, out double b)
+    {
+      ...
+    }
+    ```
   * 局部变量
