@@ -169,10 +169,13 @@ _**C#是完全面向对象的编程语言**_
   {
     public double GetCircleArea(double r)
     {
+      // 隐藏复杂逻辑
       return Math.PI * r * r;
     }
     public double GetCylinderVolume(double r, double h)
     {
+      //大算法分解为小算法
+      //复用
       return GetCircleArea(r) * h;
     }
   }
