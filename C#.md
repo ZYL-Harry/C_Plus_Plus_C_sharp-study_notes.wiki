@@ -159,3 +159,21 @@ _**C#是完全面向对象的编程语言**_
   ```
   其中，`public`是有效的修饰符组合，`double`是返回值类型，`GetCircleArea`是方法的名字，`double r`是形式参数列表，`{...}`是方法体
   * 方法的名字：动词，Pascal法命名
+* **方法的调用：** 实参（argument）列表与声明方法时的形参（parameter）列表相匹配，**形参是变量，实参是值**
+* **方法的好处：**
+  * 隐藏复杂的逻辑
+  * 把大算法分解为小算法
+  * 复用
+  ```C#
+  class Calculator
+  {
+    public double GetCircleArea(double r)
+    {
+      return Math.PI * r * r;
+    }
+    public double GetCylinderVolume(double r, double h)
+    {
+      return GetCircleArea(r) * h;
+    }
+  }
+  ```
