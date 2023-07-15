@@ -203,3 +203,24 @@ class Student
 Student student = new Student();
 Student student = new Student(10, "Mr. OK");
 ```
+* **实例构造函数的签名：** 由每一个形参的类型和种类组成
+## 方法的重载
+```C#
+class Calculator
+{
+  public int Add(int a, int b)
+  {
+    return a + b;
+  }
+  public int Add(int a, int b, int c)
+  {
+    return a + b + c;
+  }
+  public double Add(double a, double b)
+  {
+    return a + b;
+  }
+}
+```
+* **方法签名：** 由方法的名称、类型形参的个数、每个形参的类型和种类（值、引用、输出）组成，不包含返回值类型
+* **重载决策：** 根据给定的参数列表，再给出的候选函数成员中，选择一个最佳函数成员来调用
