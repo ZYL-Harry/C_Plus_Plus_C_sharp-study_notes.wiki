@@ -180,3 +180,20 @@ _**C#是完全面向对象的编程语言**_
     }
   }
   ```
+## 构造器
+* constructor，构造函数
+```C#
+class Student
+{
+  public Student()
+  {
+    this.ID = 1;
+    this.Name = "No name";
+  }
+  public Student(int initID, int initName)
+  {
+    this.ID = initID;
+    this.Name = initName;
+  }
+}
+```
