@@ -181,19 +181,25 @@ _**C#是完全面向对象的编程语言**_
   }
   ```
 ## 构造器
-* constructor，构造函数
+* constructor，构造函数，狭义——实例构造器
 ```C#
 class Student
 {
+  //不带参数
   public Student()
   {
     this.ID = 1;
     this.Name = "No name";
   }
+  //带参数
   public Student(int initID, int initName)
   {
     this.ID = initID;
     this.Name = initName;
   }
 }
+```
+```C#
+Student student = new Student();
+Student student = new Student(10, "Mr. OK");
 ```
