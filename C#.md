@@ -247,8 +247,9 @@ class Calculator
   * 横向扩展：增加类成员
   * 纵向扩展：对类成员的版本进行补充（更新）
 # 委托与事件
-* 委托是一种类（class），其声明位置于普通类同级（避免声明成嵌套类型）
-* 自定义声明委托：
+## 委托
+* **委托**是一种类（class），其声明位置于普通类同级（避免声明成嵌套类型）
+* **自定义声明委托：**
   ```C#
   delegate double Calc(double x, double y);
       double Add(double x, double y) {return x + y;}
@@ -264,5 +265,19 @@ class Calculator
     ```C#
     Action<Product> log = Action<Product>(BClass.MethodWithoutReturn);
     ```
+## 事件
+* **事件的五个组成部分：**
+  * **event source** ——事件的拥有者
+  * **event** ——事件（成员）
+  * **event subscriber** ——事件的响应者
+  * **event handler** ——事件的处理器
+  * **event subscribing** ——事件的订阅
+* **事件的本质：**
+  * 委托字段的一个**包装器**
+  * 事件对外界隐藏了委托实例的大部分功能，**仅暴露添加/移除事件处理器的功能**
+* 事件声明中，委托类型的实例将用于存储（引用）事件处理器
+* **事件使用过程：**
+  
 # 重写与多态
+
 # 抽象类与接口相关
