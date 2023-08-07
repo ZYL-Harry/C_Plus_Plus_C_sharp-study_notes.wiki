@@ -254,7 +254,15 @@ class Calculator
       double Add(double x, double y) {return x + y;}
       double Sub(double x, double y) {return x - y;}
   ```
-  注意：委托与所封装的方法必须“类型兼容”
-
+  **注意：** 委托与所封装的方法必须“类型兼容”
+* **常用委托：** `Func`——有返回值时；`Action`——无返回值时
+  * `Func`——有返回值时
+    ```C#
+    Func<Product> func1 = Func<Product>(AClass.MethodWithReturn);
+    ```
+  * `Action`——无返回值时
+    ```C#
+    Action<Product> log = Action<Product>(BClass.MethodWithoutReturn);
+    ```
 # 重写与多态
 # 抽象类与接口相关
