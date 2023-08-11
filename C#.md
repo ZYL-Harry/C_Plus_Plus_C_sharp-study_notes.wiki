@@ -337,12 +337,17 @@ class Calculator
     abstract public void Run();
   }
   ```
-* **接口：** 纯抽象类等同于接口，一般用接口代替，接口中所有成员被强制为public，无需写明
+* **接口：** 纯抽象类等同于接口，一般用接口代替，接口中所有成员被强制为public，无需写明，且**扩展类中无需写`override`**
   ```C#
   interface IVehicle
   {
     void Stop();
     void Run();
+  }
+  class Car:IVehicle
+  {
+    public void Stop() {...}
+    public void Run() {...}
   }
   ```
 # 泛型与lambda表达式
@@ -411,3 +416,53 @@ class Calculator
   ```C#
   Student<int> student = new Student<int>();
   ```
+* **泛型列表：**
+  ```C#
+  List<int> list = new List<int>();
+  ```
+* **泛型字典：**
+  ```C#
+  Dictionary<int, string> dict = new Dictionary<int, string>();
+  ```
+* **泛型方法：**\
+  例：返回值为列表类型的泛型方法
+  ```C#
+  static T[] Zip<T>(T[] a, T[] b)
+  {
+    T[] zipped = new T[a.Length + b.Length];
+    ...
+  }
+  ```
+  main函数中使用方式：
+  ```C#
+  int[] a1 = {1, 2, 3};
+  int[] a2 = {1, 2, 3};
+  var result =Zip(a3, a4)  // 引用泛型方法无需显示地写明<int>
+  ```
+* **泛型委托：**
+  * 无返回值——`Action`：
+    ```C#
+    Action<string> a1 = Say;
+    a1.Invoke("Abc");
+    
+    # 成员方法
+    static void Say(string str)
+    {
+      ...
+    }
+    ```
+  * 有返回值——`Func`：
+    ```C#
+    Func<int, int, int> func1 = Add;  //<int, int, int>中前面是参数列表类型，最后一个是返回值类型
+    var result = func1(100, 200);
+
+    //成员方法
+    static int Add(int a, int b)
+    {
+      return a + b;
+    }
+    ```
+    或者使用**lamba表达式：**
+    ```C#
+    Func<int, int, int> func1 = (a, b) => { return a + b; };
+    ```
