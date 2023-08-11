@@ -346,3 +346,68 @@ class Calculator
   }
   ```
 # 泛型与lambda表达式
+* **泛型：** 为了避免类型膨胀或者成员膨胀而引出的概念
+  * **类型膨胀：**
+    ```C#
+    class Apple
+    {
+      public string Color { get; set; }
+    }
+    class Book
+    {
+      public string Name { get; set; }
+    }
+    // 需要各自用一个类（盒子）（各含对应的不同的类型）来匹配，引发类型膨胀
+    class AppleBox
+    {
+      public Apple Cargo { get; set; }
+    }
+    class BookBox
+    {
+      public Book Cargo { get; set; }
+    }
+    ```
+  * **成员膨胀：**
+    ```C#
+    class Apple
+    {
+      public string Color { get; set; }
+    }
+    class Book
+    {
+      public string Name { get; set; }
+    }
+    // 在Box类中需要设置n个属性（对应每种货物），引发成员膨胀
+    class Box
+    {
+      public Apple apple { get; set; }
+      public Book book { get; set; }
+    }
+    ```
+* **泛型化解决方式：**
+  ```C#
+  class Box<TCargo>
+  {
+    public TCargo Cargo { get; set; }
+  }
+  ```
+  main函数中使用方式：
+  ```C#
+  Box<Apple> boxApple = new Box<Apple>(){Cargo=apple};
+  ```
+* **泛型接口：**
+  ```C#
+  interface IUnique<TId>
+  {
+    TId ID { get; set; }
+  }
+  class Student<TId>:IUnique<TId>
+  {
+    public TId ID { get; set; }
+    public string Name { get; set; }
+  }
+  ```
+  main函数中使用方式：
+  ```C#
+  Student<int> student = new Student<int>();
+  ```
