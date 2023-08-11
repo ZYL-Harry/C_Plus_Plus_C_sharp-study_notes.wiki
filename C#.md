@@ -291,7 +291,8 @@ class Calculator
 * 事件声明中，委托类型的实例将用于存储（引用）事件处理器
 * **事件使用过程：**
   
-# 重写与多态
+# 重写、多态、抽象类、接口
+## 重写与多态
 * **重写的意义：** 类成员的“纵向扩展”（行为改变，版本增高），一定发生在父类与子类之间
 * **重写的条件：** 名称、参数列表、返回值类型相同
 * **多态（polymorphism）：** 基于重写机制，对象函数成员的具体行为（版本）由对象自身决定
@@ -314,6 +315,34 @@ class Calculator
   }
   ```
 * 重写的对象可以是**方法**，也可以是**属性**
-# 抽象类与接口相关
+## 抽象类与接口相关
+* **抽象类使用方法（父类不一定要对函数成员做定义）：**
+  ```C#
+  abstract class Vehicle
+  {
+    public void Stop() { ... }
+    public abstract void Run();
+  }
 
+  class Car: Vehicle
+  {
+    public override void Run() { ... }
+  }
+  ```
+* **纯抽象类：** 抽象类中所有函数成员都是抽象的
+  ```C#
+  abstract class VehicleBase
+  {
+    abstract public void Stop();
+    abstract public void Run();
+  }
+  ```
+* **接口：** 纯抽象类等同于接口，一般用接口代替，接口中所有成员被强制为public，无需写明
+  ```C#
+  interface IVehicle
+  {
+    void Stop();
+    void Run();
+  }
+  ```
 # 泛型与lambda表达式
