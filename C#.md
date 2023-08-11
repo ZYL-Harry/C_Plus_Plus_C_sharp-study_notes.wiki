@@ -292,5 +292,26 @@ class Calculator
 * **事件使用过程：**
   
 # 重写与多态
-
+* 重写的意义：类成员的“纵向扩展”——行为改变，版本增高
+* 多态（polymorphism）：基于重写机制，对象函数成员的具体行为（版本）由对象决定
+* 编程写法：
+  ```C#
+  class Vehicle
+  {
+    public virtual void Run()
+    {
+      Console.WriteLine("I'm running.")
+    }
+  }
+  
+  class Car: Vehicle
+  {
+    public override void Run()
+    {
+      Console.WriteLine("Car is running.")
+    }
+  }
+  ```
 # 抽象类与接口相关
+
+# 泛型与lambda表达式
