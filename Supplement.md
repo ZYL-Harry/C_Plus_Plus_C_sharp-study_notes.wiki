@@ -86,8 +86,8 @@ delete ps;
 ```
 编译器转化为：
 ```cpp
-String:~String(ps);		//析构函数---------先删除动态分布的内容
-operator delete(ps);		//释放内存，内部调用free(ps)---------删除字符串本身的指针
+String:~String(ps);		//析构函数---------先删除对象的资源
+operator delete(ps);		//释放内存，内部调用free(ps)---------将对象所占的空间释放掉
 ```
 ### 内存的分配
 #### 非数组
